@@ -54,9 +54,7 @@
             text-transform: uppercase;
         }
 
-        .logo span {
-            color: var(--purple);
-        }
+        .logo span { color: var(--purple); }
 
         .version-badge {
             background: white;
@@ -67,7 +65,7 @@
             box-shadow: 4px 4px 0px 0px var(--green);
         }
 
-        /* --- HERO SECTION --- */
+        /* --- HERO --- */
         .hero {
             padding: 40px 20px;
             border-bottom: var(--border);
@@ -80,91 +78,106 @@
             margin-bottom: 10px;
         }
 
-        /* --- MAIN GRID --- */
-        .main-content {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-        }
-
-        .steps-column {
-            border-right: var(--border);
-        }
-
-        .step-card {
-            padding: 30px;
+        /* --- VERSIONS SECTION --- */
+        .versions-label {
+            background: var(--yellow);
+            padding: 14px 24px;
+            font-weight: 900;
+            font-size: 1rem;
+            text-transform: uppercase;
             border-bottom: var(--border);
-            display: flex;
+            letter-spacing: 1px;
+        }
+
+        /* Each version row */
+        .version-card {
+            border-bottom: var(--border);
+            display: grid;
+            grid-template-columns: 1fr auto;
             align-items: center;
             gap: 20px;
-            transition: 0.2s;
-            cursor: pointer;
-            text-decoration: none;
-            color: black;
+            padding: 28px 24px;
+            transition: padding-left 0.15s;
         }
 
-        .step-card:last-child { border-bottom: none; }
+        .version-card:last-child { border-bottom: none; }
 
-        .step-num {
-            font-size: 3rem;
+        .version-card.latest  { background-color: var(--green); }
+        .version-card.stable  { background-color: #ffffff; }
+        .version-card.old     { background-color: #f0f0f0; }
+
+        .v-name {
+            font-size: 1.6rem;
             font-weight: 900;
-            min-width: 70px;
-        }
-
-        .step-text {
-            font-size: 1.8rem;
-            font-weight: 800;
             text-transform: uppercase;
-        }
-
-        /* Colors for steps */
-        .step-1 { background-color: var(--green); }
-        .step-2 { background-color: var(--yellow); }
-        .step-3 { background-color: var(--purple); color: white; }
-
-        .step-card:hover {
-            padding-left: 40px;
-        }
-
-        /* --- ACTION COLUMN --- */
-        .action-column {
             display: flex;
-            flex-direction: column;
-            background: #f0f0f0;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
         }
 
-        .download-box {
-            background: var(--green);
-            padding: 50px;
-            border-bottom: var(--border);
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
+        .v-badge {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 3px 10px;
+            border: 2px solid black;
+            text-transform: uppercase;
+            background: var(--black);
+            color: white;
         }
 
-        .btn-massive {
-            background: white;
+        .v-badge.old-badge {
+            background: #888;
+            border-color: #888;
+        }
+
+        .v-desc {
+            font-size: 0.95rem;
+            font-weight: 600;
+            margin-top: 8px;
+            color: #222;
+        }
+
+        .v-meta {
+            font-size: 0.8rem;
+            font-weight: 800;
+            margin-top: 6px;
+            text-transform: uppercase;
+            color: #555;
+        }
+
+        .btn-dl {
+            background: var(--black);
+            color: white;
             border: var(--border);
-            padding: 25px;
-            font-size: 2rem;
+            padding: 18px 24px;
+            font-size: 1.2rem;
             font-weight: 900;
             text-transform: uppercase;
             box-shadow: var(--shadow);
             cursor: pointer;
             text-align: center;
             text-decoration: none;
-            color: black;
+            display: inline-block;
+            white-space: nowrap;
             transition: 0.1s;
         }
 
-        .btn-massive:active {
-            box-shadow: 2px 2px 0px 0px #000;
-            transform: translate(4px, 4px);
+        .btn-dl:hover  { background: var(--purple); }
+        .btn-dl:active { box-shadow: 2px 2px 0px 0px #000; transform: translate(4px, 4px); }
+
+        .btn-dl.disabled {
+            background: #888;
+            box-shadow: none;
+            cursor: not-allowed;
+            pointer-events: none;
         }
 
+        /* --- LINKS ROW --- */
         .link-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
+            border-top: var(--border);
         }
 
         .link-item {
@@ -191,6 +204,7 @@
             color: white;
             font-weight: 800;
             text-transform: uppercase;
+            border-top: var(--border);
         }
 
         .footer-item {
@@ -200,90 +214,129 @@
 
         .footer-item span { color: var(--green); }
 
-        /* --- RESPONSIVENESS --- */
-        @media (max-width: 900px) {
-            .main-content {
+        /* --- RESPONSIVE --- */
+        @media (max-width: 700px) {
+            .version-card {
                 grid-template-columns: 1fr;
             }
-            .steps-column {
-                border-right: none;
-                border-bottom: var(--border);
-            }
-            .link-row {
-                grid-template-columns: 1fr;
-            }
-            .link-item {
-                border-right: none;
-                border-bottom: var(--border);
-            }
-            footer {
-                grid-template-columns: 1fr;
-            }
+            .btn-dl { width: 100%; text-align: center; }
+            .link-row { grid-template-columns: 1fr; }
+            .link-item { border-right: none; border-bottom: var(--border); }
+            footer { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
-        <header>
-            <div class="logo">FOODDO <span>HUB</span></div>
-            <div class="version-badge">v1.0.2-BETA</div>
-        </header>
+<div class="container">
+    <header>
+        <div class="logo">FOODDO <span>HUB</span></div>
+        <div class="version-badge" id="latest-badge">v1.0.2-BETA</div>
+    </header>
 
-        <section class="hero">
-            <h1>HELP TEST THE <br> FUTURE OF FOOD.</h1>
-            <p style="font-weight: 800; font-size: 1.2rem;">EARLY ACCESS PORTAL — ASWIN PROJECTS</p>
-        </section>
+    <section class="hero">
+        <h1>HELP TEST THE <br> FUTURE OF FOOD.</h1>
+        <p style="font-weight: 800; font-size: 1.2rem;">EARLY ACCESS PORTAL — ASWIN PROJECTS</p>
+    </section>
 
-        <main class="main-content">
-            <div class="steps-column">
-                <a href="#download" class="step-card step-1">
-                    <div class="step-num">01</div>
-                    <div class="step-text">DOWNLOAD APK &rarr;</div>
-                </a>
-                <a href="#" class="step-card step-2">
-                    <div class="step-num">02</div>
-                    <div class="step-text">INSTALL & ALLOW &rarr;</div>
-                </a>
-                <a href="#feedback" class="step-card step-3">
-                    <div class="step-num">03</div>
-                    <div class="step-text">GIVE FEEDBACK &rarr;</div>
-                </a>
-            </div>
+    <div class="versions-label">ALL VERSIONS — PICK YOUR BUILD</div>
 
-            <div class="action-column">
-                <div class="download-box" id="download">
-                    <a href="app-armeabi-v7a-release.apk" class="btn-massive">
-                        GET THE APP NOW &rarr;
-                    </a>
-                    <p style="margin-top: 20px; font-weight: 800; text-align: center;">Size: ~13MB | Android 8.0+</p>
-                </div>
-                <div class="link-row">
-                    <a href="#" class="link-item" target="_blank">
-                        GIT REPO <span>&nearr;</span>
-                    </a>
-                    <a href="https://wa.me/917994350566?text=Hi%20Aswin!%20I'm%20testing%20the%20Fooddo%20APK.%20Here%20is%20my%20feedback:%20" class="link-item" id="feedback">
-                        FEEDBACK <span>&nearr;</span>
-                    </a>
-                </div>
-            </div>
-        </main>
+    <!-- Version cards are injected here by JS -->
+    <div id="versions-list"></div>
 
-        <footer>
-            <div class="footer-item">STATUS: <span>ACTIVE</span></div>
-            <div class="footer-item" style="border:none">POWERED BY <span>Aswin</span></div>
-        </footer>
+    <div class="link-row">
+        <a href="#" class="link-item" target="_blank">
+            GIT REPO <span>&nearr;</span>
+        </a>
+        <a href="#" class="link-item" id="feedback">
+            FEEDBACK <span>&nearr;</span>
+        </a>
     </div>
 
-    <script>
-        // Simple click interaction for the feedback button
-        document.getElementById('feedback').addEventListener('click', function(e) {
-            e.preventDefault();
-            window.open('https://wa.me/917994350566?text=Hi%20Aswin!%20Im%20testing%20the%20Fooddo%20APK.%20Here%20is%20my%20feedback:%20', '_blank');
-        });
+    <footer>
+        <div class="footer-item">STATUS: <span>ACTIVE</span></div>
+        <div class="footer-item" style="border:none">POWERED BY <span>Aswin</span></div>
+    </footer>
+</div>
 
-        // Console log for testing
-        console.log("Fooddo Testing Hub Initialized.");
-    </script>
+<script>
+    /*
+    =============================================
+      ADD / EDIT VERSIONS HERE
+      cardClass options: "latest" | "stable" | "old"
+      Set apk: null to show an "ARCHIVED" button
+    =============================================
+    */
+    const versions = [
+        {
+            name: "v1.0.3-BETA",
+            badge: "LATEST",
+            badgeClass: "",
+            cardClass: "latest",
+            desc: "Admin page view",
+            meta: "~43.0 MB | Android 8.0+",
+            apk: "app-release.apk"
+        },
+        {
+            name: "v1.0.1-BETA",
+            badge: "STABLE , Exceptions - 25000 thnte phones, Anas ikkante IQ",
+            badgeClass: "",
+            cardClass: "stable",
+            desc: "First stable build. Basic ordering & menu browsing. Known issue: slow load on first launch & Image loading issues",
+            meta: "~13MB | Android 8.0+",
+            apk: "app-armeabi-v7a-release.apk"
+        },
+        {
+            name: "v1.0.0-ALPHA",
+            badge: "OLD",
+            badgeClass: "old-badge",
+            cardClass: "old",
+            desc: "Initial alpha release. Not recommended for active testing — many known bugs.",
+            meta: "~11MB | Android 8.0+",
+            apk: null
+        }
+    ];
+
+    /* Render version cards */
+    const list = document.getElementById('versions-list');
+
+    versions.forEach(v => {
+        const card = document.createElement('div');
+        card.className = `version-card ${v.cardClass}`;
+
+        const downloadBtn = v.apk
+            ? `<a href="${v.apk}" class="btn-dl">GET APK &rarr;</a>`
+            : `<span class="btn-dl disabled">ARCHIVED</span>`;
+
+        card.innerHTML = `
+            <div>
+                <div class="v-name">
+                    ${v.name}
+                    <span class="v-badge ${v.badgeClass}">${v.badge}</span>
+                </div>
+                <div class="v-desc">${v.desc}</div>
+                <div class="v-meta">${v.meta}</div>
+            </div>
+            <div>${downloadBtn}</div>
+        `;
+
+        list.appendChild(card);
+    });
+
+    /* Update header badge to show latest version name */
+    const latestVersion = versions.find(v => v.cardClass === 'latest');
+    if (latestVersion) {
+        document.getElementById('latest-badge').textContent = latestVersion.name;
+    }
+
+    /* Feedback button */
+    document.getElementById('feedback').addEventListener('click', function(e) {
+        e.preventDefault();
+        window.open('https://wa.me/917994350566?text=Hi%20Aswin!%20Im%20testing%20the%20Fooddo%20APK.%20Here%20is%20my%20feedback:%20', '_blank');
+    });
+
+    console.log("Fooddo Testing Hub Initialized.");
+</script>
+
 </body>
 </html>
